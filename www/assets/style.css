@@ -1,0 +1,176 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, rgba(255,150,210,0.2), transparent 45%),
+                radial-gradient(circle at 78% 32%, rgba(255,110,190,0.16), transparent 40%),
+                #24031f;
+    color: #ffe9f6;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+}
+
+.shell{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+}
+
+.halo{
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(110,20,80,0.9) 0%, rgba(70,12,55,0.94) 60%, rgba(48,6,40,1) 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 18px rgba(255,120,200,0.42);
+    overflow: hidden;
+}
+
+
+.ring{
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.ring.outer{
+    inset: -10px;
+    border: 3px solid rgba(255,255,255,0.85);
+    box-shadow: 0 0 20px rgba(255,255,255,0.3), inset 0 0 18px rgba(255,200,230,0.35);
+    animation: none;
+}
+
+.ring.mid{
+    inset: 16px;
+    border: 2px solid rgba(255,150,210,0.5);
+    animation: spin 12s linear infinite reverse;
+}
+
+.ring.inner{
+    inset: 42px;
+    border: 2px dashed rgba(255,200,235,0.62);
+    animation: spin-fast 7s linear infinite;
+}
+
+.ring.dots-outer{
+    inset: -6px;
+    background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255,230,245,1) 0deg 6deg,
+        transparent 6deg 14deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 60%, black 63%);
+    mask: radial-gradient(circle, transparent 60%, black 63%);
+    animation: spin 10s linear infinite;
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(255,200,230,0.8));
+}
+
+.ring.dots-inner{
+    inset: 18px;
+    background: repeating-conic-gradient(
+        from 12deg,
+        rgba(255,220,240,0.95) 0deg 7deg,
+        transparent 7deg 15deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 70%, black 73%);
+    mask: radial-gradient(circle, transparent 70%, black 73%);
+    animation: spin-fast 6s linear infinite;
+    opacity: 1;
+    filter: drop-shadow(0 0 5px rgba(255,190,225,0.7));
+}
+
+.name{
+    font-size: 26px;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.prompt{
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    color: #ffd6eb;
+}
+
+@keyframes spin{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+}
+
+@keyframes spin-slow{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(360deg); }
+}
+
+@keyframes spin-fast{
+    from{ transform: rotate(0deg); }
+    to{ transform: rotate(-360deg); }
+}
+
+@media (max-width: 480px){
+    .halo{ width: 220px; height: 220px; }
+    .name{ font-size: 22px; }
+    .prompt{ font-size: 15px; }
+}
+
+#loader1:before{
+    content: absolute;
+    top: 70px;
+    left: 70px;
+    right:70px;
+    bottom: 70px;
+    border-radius: 50%  ;
+    border:3px solid transparent;
+    border-color: #ffd6eb;
+    border-style:dotted;
+    -webkit-animation:spin 18s linear infinite;
+    animation:spin 18s linear infinite;
+
+}
+#loader1:after{
+    content: "";
+    position: absolute;
+    top: 55px;
+    left: 55px;
+    right:55px;
+    bottom: 55px;
+    border-radius: 50%  ;
+    border:3px solid transparent;
+    border-color: #ffd6eb;
+    border-style:double dashed solid dotted;
+    -webkit-animation:spin 60s linear infinite;
+    animation:spin 60s linear infinite;
+
+}
+@-webkit-keyframes spin{
+    0%{
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+100%{
+    -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+
+}
+}
+@keyframes spin{
+    0%{
+        -webkit-transform: rotate(0deg);
+        transform: rotate(0deg);
+    }
+100%{
+    -webkit-transform: rotate(360deg);
+        transform: rotate(360deg);
+
+}
+}
